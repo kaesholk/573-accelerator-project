@@ -1,0 +1,58 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.65in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+
+\titleformat{\section}{\bfseries\normalsize}{\thesection.}{0.4em}{}
+\titlespacing{\section}{0pt}{5pt}{2pt}
+
+\setlist[itemize]{nosep, leftmargin=1.1em, topsep=1pt, itemsep=1pt}
+\setlist[enumerate]{nosep, leftmargin=1.3em, topsep=1pt, itemsep=1pt}
+
+\pagestyle{empty}
+
+\begin{document}
+
+\begin{center}
+{\large\bfseries Specialized Accelerators: A Comparative Study}\\[2pt]
+\small Donald Lin \quad Kaes Holkeboer \quad Jagger Pacheco \quad---\quad Project Proposal
+\end{center}
+\vspace{2pt}
+
+\section{Problem Setup}
+Investment in AI accelerators (GPUs, NPUs, on-core matrix engines like Intel AMX) has grown rapidly, but AI is only one of several workload classes that receive dedicated silicon; modern CPUs also integrate accelerators for data movement (Intel DSA), compression (IAA/QAT), and networking. With this project, we aim to survey AI accelerators against these other categories of specialized hardware on cost, performance/efficiency, power, and area, to identify when dedicating silicon to a narrow task pays off and where AI accelerators fit in that broader pattern. It's important to note that the specific accelerator(s) and tradeoffs we will focus on are subject to change as we continue our research.
+
+\section{Brief Literature Review}
+\begin{itemize}
+\item \textbf{Cryptocurrency ASIC resistance.} Ethereum's ProgPoW uses random math and increased memory-bandwidth demands to blunt fixed-workflow ASIC designs; GPU implementations vastly outperformed CPU ones, suggesting broad-market GPU bandwidth gains outpace narrow-purpose ASICs [1]. ProgPoW became moot in 2022 when Ethereum moved to Proof-of-Stake, partly to combat ASIC-driven mining centralization --- a useful parallel for our security angle: designing hardware with a specific adversary in mind.
+\item \textbf{Radiation-hardened computing.} Space/high-altitude radiation causes single-event upsets and cumulative degradation; the cited study's mitigation approach spans Rad-Hard by Design, Process, and Software [2]. Common hardening techniques in this space (not specific to that source) include SOI transistors, triple modular redundancy, and hermetic ceramic packaging. Possible angle: cost of an industrial data-center ASIC vs.\ a radiation-hardened spacecraft equivalent.
+\item \textbf{Accessory ASICs.} Chips for smartphones and wearables, where minimizing size (and sometimes eliminating batteries) is the driving constraint. Sourcing still needed.
+\item \textbf{Networking chips.} The tandem banyan fast packet switch reduces switching-fabric hardware complexity while preserving throughput [3]; a recent hardware accelerator for the CoAP protocol uses virtual channels to raise IoT message throughput [4].
+\item \textbf{Security.} DSAssassin exploits DSA's unisolated Device TLB and shared work queue for cross-VM timing/covert-channel attacks [5]. GATEBLEED exploits AMX power-gating timing to leak model confidence decisions and MoE routing [6]. Both show a recurring tradeoff: the same techniques that save power or raise throughput often create the leak --- a particular concern for AI accelerators given the risk of exfiltrating model weights.
+\end{itemize}
+
+\section{Methods}
+We plan to use gem5 (or an accelerator-focused extension) to build a simulated CPU + accelerator model calibrated against published measurements (e.g., Intel's DSA characterization study [7]), avoiding the need for real hardware access. The specific extension and model design are still being scoped.
+
+\section{Potential Questions We Can Answer}
+\begin{enumerate}
+\item \textbf{Cross-accelerator tradeoff:} given similar area/power/cost constraints, which accelerator pays off for which workloads?
+\item \textbf{Hypothetical design points:} what configurations does real hardware not offer, and what would they enable?
+\item \textbf{Security/privacy impact:} how much do accelerators affect security and privacy (e.g., DSAssassin, GATEBLEED), and what is the tradeoff against their performance gains?
+\end{enumerate}
+
+\vspace{8pt}
+{\footnotesize
+\textbf{Sources:} [1] J. Orender, R. Mukkamala, M. Zubair, ``Is Ethereum's ProgPoW ASIC Resistant?'', ICISSP 2020.
+[2] M. Ganciu et al., ``Hardware and software methods for radiation resistance rising of critical infrastructures,'' Romanian Cyber Security Journal, 2019.
+[3] ``Architecture, performance, and implementation of the tandem banyan fast packet switch,'' IEEE.
+[4] ``Hardware Acceleration of CoAP Protocol for High-Speed and Low-Power IoT Communication,'' IEEE (publication year unconfirmed).
+[5] ``DSAssassin: Cross-VM Side-Channel Attacks by Exploiting Intel Data Streaming Accelerator,'' HPCA 2026.
+[6] ``GATEBLEED: Exploiting On-Core Accelerator Power Gating for High Performance \& Stealthy Attacks on AI,'' arXiv:2507.17033.
+[7] ``A Quantitative Analysis and Guidelines of Data Streaming Accelerator in Modern Intel Xeon Scalable Processors,'' ASPLOS 2024 (arXiv:2305.02480).
+}
+
+\end{document}
