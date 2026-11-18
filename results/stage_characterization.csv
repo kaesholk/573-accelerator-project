@@ -1,0 +1,571 @@
+mode,label,interval_cycles,latency_cycles,state
+baseline,Baseline (Unmitigated),1,50,WARM
+baseline,Baseline (Unmitigated),2,50,WARM
+baseline,Baseline (Unmitigated),3,50,WARM
+baseline,Baseline (Unmitigated),4,50,WARM
+baseline,Baseline (Unmitigated),5,50,WARM
+baseline,Baseline (Unmitigated),6,50,WARM
+baseline,Baseline (Unmitigated),7,50,WARM
+baseline,Baseline (Unmitigated),9,50,WARM
+baseline,Baseline (Unmitigated),11,50,WARM
+baseline,Baseline (Unmitigated),13,50,WARM
+baseline,Baseline (Unmitigated),16,50,WARM
+baseline,Baseline (Unmitigated),19,50,WARM
+baseline,Baseline (Unmitigated),23,50,WARM
+baseline,Baseline (Unmitigated),28,50,WARM
+baseline,Baseline (Unmitigated),34,50,WARM
+baseline,Baseline (Unmitigated),41,50,WARM
+baseline,Baseline (Unmitigated),49,50,WARM
+baseline,Baseline (Unmitigated),59,50,WARM
+baseline,Baseline (Unmitigated),72,50,WARM
+baseline,Baseline (Unmitigated),86,50,WARM
+baseline,Baseline (Unmitigated),104,50,WARM
+baseline,Baseline (Unmitigated),126,50,WARM
+baseline,Baseline (Unmitigated),151,50,WARM
+baseline,Baseline (Unmitigated),183,50,WARM
+baseline,Baseline (Unmitigated),220,50,WARM
+baseline,Baseline (Unmitigated),265,50,WARM
+baseline,Baseline (Unmitigated),319,50,WARM
+baseline,Baseline (Unmitigated),385,50,WARM
+baseline,Baseline (Unmitigated),464,50,WARM
+baseline,Baseline (Unmitigated),559,50,WARM
+baseline,Baseline (Unmitigated),673,50,WARM
+baseline,Baseline (Unmitigated),811,50,WARM
+baseline,Baseline (Unmitigated),977,50,WARM
+baseline,Baseline (Unmitigated),1176,600,PG1
+baseline,Baseline (Unmitigated),1417,600,PG1
+baseline,Baseline (Unmitigated),1707,600,PG1
+baseline,Baseline (Unmitigated),2056,600,PG1
+baseline,Baseline (Unmitigated),2477,600,PG1
+baseline,Baseline (Unmitigated),2983,600,PG1
+baseline,Baseline (Unmitigated),3593,600,PG1
+baseline,Baseline (Unmitigated),4328,600,PG1
+baseline,Baseline (Unmitigated),5214,600,PG1
+baseline,Baseline (Unmitigated),6280,600,PG1
+baseline,Baseline (Unmitigated),7564,600,PG1
+baseline,Baseline (Unmitigated),9111,600,PG1
+baseline,Baseline (Unmitigated),10974,6000,PG2
+baseline,Baseline (Unmitigated),13219,6000,PG2
+baseline,Baseline (Unmitigated),15922,6000,PG2
+baseline,Baseline (Unmitigated),19179,6000,PG2
+baseline,Baseline (Unmitigated),23101,6000,PG2
+baseline,Baseline (Unmitigated),27825,6000,PG2
+baseline,Baseline (Unmitigated),33516,6000,PG2
+baseline,Baseline (Unmitigated),40370,6000,PG2
+baseline,Baseline (Unmitigated),48626,6000,PG2
+baseline,Baseline (Unmitigated),58570,6000,PG2
+baseline,Baseline (Unmitigated),70548,6000,PG2
+baseline,Baseline (Unmitigated),84975,6000,PG2
+baseline,Baseline (Unmitigated),102353,6000,PG2
+baseline,Baseline (Unmitigated),123284,6000,PG2
+baseline,Baseline (Unmitigated),148496,6000,PG2
+baseline,Baseline (Unmitigated),178864,6000,PG2
+baseline,Baseline (Unmitigated),215443,6000,PG2
+baseline,Baseline (Unmitigated),259502,6000,PG2
+baseline,Baseline (Unmitigated),312571,6000,PG2
+baseline,Baseline (Unmitigated),376493,6000,PG2
+baseline,Baseline (Unmitigated),453487,6000,PG2
+baseline,Baseline (Unmitigated),546227,6000,PG2
+baseline,Baseline (Unmitigated),657933,6000,PG2
+baseline,Baseline (Unmitigated),792482,6000,PG2
+baseline,Baseline (Unmitigated),954548,6000,PG2
+baseline,Baseline (Unmitigated),1149756,9000,PG3
+baseline,Baseline (Unmitigated),1384886,9000,PG3
+baseline,Baseline (Unmitigated),1668100,9000,PG3
+baseline,Baseline (Unmitigated),2009233,9000,PG3
+baseline,Baseline (Unmitigated),2420128,9000,PG3
+baseline,Baseline (Unmitigated),2915053,9000,PG3
+baseline,Baseline (Unmitigated),3511191,9000,PG3
+baseline,Baseline (Unmitigated),4229242,9000,PG3
+baseline,Baseline (Unmitigated),5094138,9000,PG3
+baseline,Baseline (Unmitigated),6135907,9000,PG3
+baseline,Baseline (Unmitigated),7390722,9000,PG3
+baseline,Baseline (Unmitigated),8902150,9000,PG3
+baseline,Baseline (Unmitigated),10722672,9000,PG3
+baseline,Baseline (Unmitigated),12915496,9000,PG3
+baseline,Baseline (Unmitigated),15556761,9000,PG3
+baseline,Baseline (Unmitigated),18738174,9000,PG3
+baseline,Baseline (Unmitigated),22570197,9000,PG3
+baseline,Baseline (Unmitigated),27185882,9000,PG3
+baseline,Baseline (Unmitigated),32745491,9000,PG3
+baseline,Baseline (Unmitigated),39442060,9000,PG3
+baseline,Baseline (Unmitigated),47508101,9000,PG3
+baseline,Baseline (Unmitigated),57223676,9000,PG3
+baseline,Baseline (Unmitigated),68926121,9000,PG3
+baseline,Baseline (Unmitigated),83021756,9000,PG3
+baseline,Baseline (Unmitigated),100000000,20000,PG4
+always_warm,Always Warm (PG0),1,50,WARM
+always_warm,Always Warm (PG0),2,50,WARM
+always_warm,Always Warm (PG0),3,50,WARM
+always_warm,Always Warm (PG0),4,50,WARM
+always_warm,Always Warm (PG0),5,50,WARM
+always_warm,Always Warm (PG0),6,50,WARM
+always_warm,Always Warm (PG0),7,50,WARM
+always_warm,Always Warm (PG0),9,50,WARM
+always_warm,Always Warm (PG0),11,50,WARM
+always_warm,Always Warm (PG0),13,50,WARM
+always_warm,Always Warm (PG0),16,50,WARM
+always_warm,Always Warm (PG0),19,50,WARM
+always_warm,Always Warm (PG0),23,50,WARM
+always_warm,Always Warm (PG0),28,50,WARM
+always_warm,Always Warm (PG0),34,50,WARM
+always_warm,Always Warm (PG0),41,50,WARM
+always_warm,Always Warm (PG0),49,50,WARM
+always_warm,Always Warm (PG0),59,50,WARM
+always_warm,Always Warm (PG0),72,50,WARM
+always_warm,Always Warm (PG0),86,50,WARM
+always_warm,Always Warm (PG0),104,50,WARM
+always_warm,Always Warm (PG0),126,50,WARM
+always_warm,Always Warm (PG0),151,50,WARM
+always_warm,Always Warm (PG0),183,50,WARM
+always_warm,Always Warm (PG0),220,50,WARM
+always_warm,Always Warm (PG0),265,50,WARM
+always_warm,Always Warm (PG0),319,50,WARM
+always_warm,Always Warm (PG0),385,50,WARM
+always_warm,Always Warm (PG0),464,50,WARM
+always_warm,Always Warm (PG0),559,50,WARM
+always_warm,Always Warm (PG0),673,50,WARM
+always_warm,Always Warm (PG0),811,50,WARM
+always_warm,Always Warm (PG0),977,50,WARM
+always_warm,Always Warm (PG0),1176,50,WARM
+always_warm,Always Warm (PG0),1417,50,WARM
+always_warm,Always Warm (PG0),1707,50,WARM
+always_warm,Always Warm (PG0),2056,50,WARM
+always_warm,Always Warm (PG0),2477,50,WARM
+always_warm,Always Warm (PG0),2983,50,WARM
+always_warm,Always Warm (PG0),3593,50,WARM
+always_warm,Always Warm (PG0),4328,50,WARM
+always_warm,Always Warm (PG0),5214,50,WARM
+always_warm,Always Warm (PG0),6280,50,WARM
+always_warm,Always Warm (PG0),7564,50,WARM
+always_warm,Always Warm (PG0),9111,50,WARM
+always_warm,Always Warm (PG0),10974,50,WARM
+always_warm,Always Warm (PG0),13219,50,WARM
+always_warm,Always Warm (PG0),15922,50,WARM
+always_warm,Always Warm (PG0),19179,50,WARM
+always_warm,Always Warm (PG0),23101,50,WARM
+always_warm,Always Warm (PG0),27825,50,WARM
+always_warm,Always Warm (PG0),33516,50,WARM
+always_warm,Always Warm (PG0),40370,50,WARM
+always_warm,Always Warm (PG0),48626,50,WARM
+always_warm,Always Warm (PG0),58570,50,WARM
+always_warm,Always Warm (PG0),70548,50,WARM
+always_warm,Always Warm (PG0),84975,50,WARM
+always_warm,Always Warm (PG0),102353,50,WARM
+always_warm,Always Warm (PG0),123284,50,WARM
+always_warm,Always Warm (PG0),148496,50,WARM
+always_warm,Always Warm (PG0),178864,50,WARM
+always_warm,Always Warm (PG0),215443,50,WARM
+always_warm,Always Warm (PG0),259502,50,WARM
+always_warm,Always Warm (PG0),312571,50,WARM
+always_warm,Always Warm (PG0),376493,50,WARM
+always_warm,Always Warm (PG0),453487,50,WARM
+always_warm,Always Warm (PG0),546227,50,WARM
+always_warm,Always Warm (PG0),657933,50,WARM
+always_warm,Always Warm (PG0),792482,50,WARM
+always_warm,Always Warm (PG0),954548,50,WARM
+always_warm,Always Warm (PG0),1149756,50,WARM
+always_warm,Always Warm (PG0),1384886,50,WARM
+always_warm,Always Warm (PG0),1668100,50,WARM
+always_warm,Always Warm (PG0),2009233,50,WARM
+always_warm,Always Warm (PG0),2420128,50,WARM
+always_warm,Always Warm (PG0),2915053,50,WARM
+always_warm,Always Warm (PG0),3511191,50,WARM
+always_warm,Always Warm (PG0),4229242,50,WARM
+always_warm,Always Warm (PG0),5094138,50,WARM
+always_warm,Always Warm (PG0),6135907,50,WARM
+always_warm,Always Warm (PG0),7390722,50,WARM
+always_warm,Always Warm (PG0),8902150,50,WARM
+always_warm,Always Warm (PG0),10722672,50,WARM
+always_warm,Always Warm (PG0),12915496,50,WARM
+always_warm,Always Warm (PG0),15556761,50,WARM
+always_warm,Always Warm (PG0),18738174,50,WARM
+always_warm,Always Warm (PG0),22570197,50,WARM
+always_warm,Always Warm (PG0),27185882,50,WARM
+always_warm,Always Warm (PG0),32745491,50,WARM
+always_warm,Always Warm (PG0),39442060,50,WARM
+always_warm,Always Warm (PG0),47508101,50,WARM
+always_warm,Always Warm (PG0),57223676,50,WARM
+always_warm,Always Warm (PG0),68926121,50,WARM
+always_warm,Always Warm (PG0),83021756,50,WARM
+always_warm,Always Warm (PG0),100000000,50,WARM
+always_cold,Always Cold (PG4),1,20000,PG4
+always_cold,Always Cold (PG4),2,20000,PG4
+always_cold,Always Cold (PG4),3,20000,PG4
+always_cold,Always Cold (PG4),4,20000,PG4
+always_cold,Always Cold (PG4),5,20000,PG4
+always_cold,Always Cold (PG4),6,20000,PG4
+always_cold,Always Cold (PG4),7,20000,PG4
+always_cold,Always Cold (PG4),9,20000,PG4
+always_cold,Always Cold (PG4),11,20000,PG4
+always_cold,Always Cold (PG4),13,20000,PG4
+always_cold,Always Cold (PG4),16,20000,PG4
+always_cold,Always Cold (PG4),19,20000,PG4
+always_cold,Always Cold (PG4),23,20000,PG4
+always_cold,Always Cold (PG4),28,20000,PG4
+always_cold,Always Cold (PG4),34,20000,PG4
+always_cold,Always Cold (PG4),41,20000,PG4
+always_cold,Always Cold (PG4),49,20000,PG4
+always_cold,Always Cold (PG4),59,20000,PG4
+always_cold,Always Cold (PG4),72,20000,PG4
+always_cold,Always Cold (PG4),86,20000,PG4
+always_cold,Always Cold (PG4),104,20000,PG4
+always_cold,Always Cold (PG4),126,20000,PG4
+always_cold,Always Cold (PG4),151,20000,PG4
+always_cold,Always Cold (PG4),183,20000,PG4
+always_cold,Always Cold (PG4),220,20000,PG4
+always_cold,Always Cold (PG4),265,20000,PG4
+always_cold,Always Cold (PG4),319,20000,PG4
+always_cold,Always Cold (PG4),385,20000,PG4
+always_cold,Always Cold (PG4),464,20000,PG4
+always_cold,Always Cold (PG4),559,20000,PG4
+always_cold,Always Cold (PG4),673,20000,PG4
+always_cold,Always Cold (PG4),811,20000,PG4
+always_cold,Always Cold (PG4),977,20000,PG4
+always_cold,Always Cold (PG4),1176,20000,PG4
+always_cold,Always Cold (PG4),1417,20000,PG4
+always_cold,Always Cold (PG4),1707,20000,PG4
+always_cold,Always Cold (PG4),2056,20000,PG4
+always_cold,Always Cold (PG4),2477,20000,PG4
+always_cold,Always Cold (PG4),2983,20000,PG4
+always_cold,Always Cold (PG4),3593,20000,PG4
+always_cold,Always Cold (PG4),4328,20000,PG4
+always_cold,Always Cold (PG4),5214,20000,PG4
+always_cold,Always Cold (PG4),6280,20000,PG4
+always_cold,Always Cold (PG4),7564,20000,PG4
+always_cold,Always Cold (PG4),9111,20000,PG4
+always_cold,Always Cold (PG4),10974,20000,PG4
+always_cold,Always Cold (PG4),13219,20000,PG4
+always_cold,Always Cold (PG4),15922,20000,PG4
+always_cold,Always Cold (PG4),19179,20000,PG4
+always_cold,Always Cold (PG4),23101,20000,PG4
+always_cold,Always Cold (PG4),27825,20000,PG4
+always_cold,Always Cold (PG4),33516,20000,PG4
+always_cold,Always Cold (PG4),40370,20000,PG4
+always_cold,Always Cold (PG4),48626,20000,PG4
+always_cold,Always Cold (PG4),58570,20000,PG4
+always_cold,Always Cold (PG4),70548,20000,PG4
+always_cold,Always Cold (PG4),84975,20000,PG4
+always_cold,Always Cold (PG4),102353,20000,PG4
+always_cold,Always Cold (PG4),123284,20000,PG4
+always_cold,Always Cold (PG4),148496,20000,PG4
+always_cold,Always Cold (PG4),178864,20000,PG4
+always_cold,Always Cold (PG4),215443,20000,PG4
+always_cold,Always Cold (PG4),259502,20000,PG4
+always_cold,Always Cold (PG4),312571,20000,PG4
+always_cold,Always Cold (PG4),376493,20000,PG4
+always_cold,Always Cold (PG4),453487,20000,PG4
+always_cold,Always Cold (PG4),546227,20000,PG4
+always_cold,Always Cold (PG4),657933,20000,PG4
+always_cold,Always Cold (PG4),792482,20000,PG4
+always_cold,Always Cold (PG4),954548,20000,PG4
+always_cold,Always Cold (PG4),1149756,20000,PG4
+always_cold,Always Cold (PG4),1384886,20000,PG4
+always_cold,Always Cold (PG4),1668100,20000,PG4
+always_cold,Always Cold (PG4),2009233,20000,PG4
+always_cold,Always Cold (PG4),2420128,20000,PG4
+always_cold,Always Cold (PG4),2915053,20000,PG4
+always_cold,Always Cold (PG4),3511191,20000,PG4
+always_cold,Always Cold (PG4),4229242,20000,PG4
+always_cold,Always Cold (PG4),5094138,20000,PG4
+always_cold,Always Cold (PG4),6135907,20000,PG4
+always_cold,Always Cold (PG4),7390722,20000,PG4
+always_cold,Always Cold (PG4),8902150,20000,PG4
+always_cold,Always Cold (PG4),10722672,20000,PG4
+always_cold,Always Cold (PG4),12915496,20000,PG4
+always_cold,Always Cold (PG4),15556761,20000,PG4
+always_cold,Always Cold (PG4),18738174,20000,PG4
+always_cold,Always Cold (PG4),22570197,20000,PG4
+always_cold,Always Cold (PG4),27185882,20000,PG4
+always_cold,Always Cold (PG4),32745491,20000,PG4
+always_cold,Always Cold (PG4),39442060,20000,PG4
+always_cold,Always Cold (PG4),47508101,20000,PG4
+always_cold,Always Cold (PG4),57223676,20000,PG4
+always_cold,Always Cold (PG4),68926121,20000,PG4
+always_cold,Always Cold (PG4),83021756,20000,PG4
+always_cold,Always Cold (PG4),100000000,20000,PG4
+fixed_pg1,Fixed PG1,1,600,PG1
+fixed_pg1,Fixed PG1,2,600,PG1
+fixed_pg1,Fixed PG1,3,600,PG1
+fixed_pg1,Fixed PG1,4,600,PG1
+fixed_pg1,Fixed PG1,5,600,PG1
+fixed_pg1,Fixed PG1,6,600,PG1
+fixed_pg1,Fixed PG1,7,600,PG1
+fixed_pg1,Fixed PG1,9,600,PG1
+fixed_pg1,Fixed PG1,11,600,PG1
+fixed_pg1,Fixed PG1,13,600,PG1
+fixed_pg1,Fixed PG1,16,600,PG1
+fixed_pg1,Fixed PG1,19,600,PG1
+fixed_pg1,Fixed PG1,23,600,PG1
+fixed_pg1,Fixed PG1,28,600,PG1
+fixed_pg1,Fixed PG1,34,600,PG1
+fixed_pg1,Fixed PG1,41,600,PG1
+fixed_pg1,Fixed PG1,49,600,PG1
+fixed_pg1,Fixed PG1,59,600,PG1
+fixed_pg1,Fixed PG1,72,600,PG1
+fixed_pg1,Fixed PG1,86,600,PG1
+fixed_pg1,Fixed PG1,104,600,PG1
+fixed_pg1,Fixed PG1,126,600,PG1
+fixed_pg1,Fixed PG1,151,600,PG1
+fixed_pg1,Fixed PG1,183,600,PG1
+fixed_pg1,Fixed PG1,220,600,PG1
+fixed_pg1,Fixed PG1,265,600,PG1
+fixed_pg1,Fixed PG1,319,600,PG1
+fixed_pg1,Fixed PG1,385,600,PG1
+fixed_pg1,Fixed PG1,464,600,PG1
+fixed_pg1,Fixed PG1,559,600,PG1
+fixed_pg1,Fixed PG1,673,600,PG1
+fixed_pg1,Fixed PG1,811,600,PG1
+fixed_pg1,Fixed PG1,977,600,PG1
+fixed_pg1,Fixed PG1,1176,600,PG1
+fixed_pg1,Fixed PG1,1417,600,PG1
+fixed_pg1,Fixed PG1,1707,600,PG1
+fixed_pg1,Fixed PG1,2056,600,PG1
+fixed_pg1,Fixed PG1,2477,600,PG1
+fixed_pg1,Fixed PG1,2983,600,PG1
+fixed_pg1,Fixed PG1,3593,600,PG1
+fixed_pg1,Fixed PG1,4328,600,PG1
+fixed_pg1,Fixed PG1,5214,600,PG1
+fixed_pg1,Fixed PG1,6280,600,PG1
+fixed_pg1,Fixed PG1,7564,600,PG1
+fixed_pg1,Fixed PG1,9111,600,PG1
+fixed_pg1,Fixed PG1,10974,600,PG1
+fixed_pg1,Fixed PG1,13219,600,PG1
+fixed_pg1,Fixed PG1,15922,600,PG1
+fixed_pg1,Fixed PG1,19179,600,PG1
+fixed_pg1,Fixed PG1,23101,600,PG1
+fixed_pg1,Fixed PG1,27825,600,PG1
+fixed_pg1,Fixed PG1,33516,600,PG1
+fixed_pg1,Fixed PG1,40370,600,PG1
+fixed_pg1,Fixed PG1,48626,600,PG1
+fixed_pg1,Fixed PG1,58570,600,PG1
+fixed_pg1,Fixed PG1,70548,600,PG1
+fixed_pg1,Fixed PG1,84975,600,PG1
+fixed_pg1,Fixed PG1,102353,600,PG1
+fixed_pg1,Fixed PG1,123284,600,PG1
+fixed_pg1,Fixed PG1,148496,600,PG1
+fixed_pg1,Fixed PG1,178864,600,PG1
+fixed_pg1,Fixed PG1,215443,600,PG1
+fixed_pg1,Fixed PG1,259502,600,PG1
+fixed_pg1,Fixed PG1,312571,600,PG1
+fixed_pg1,Fixed PG1,376493,600,PG1
+fixed_pg1,Fixed PG1,453487,600,PG1
+fixed_pg1,Fixed PG1,546227,600,PG1
+fixed_pg1,Fixed PG1,657933,600,PG1
+fixed_pg1,Fixed PG1,792482,600,PG1
+fixed_pg1,Fixed PG1,954548,600,PG1
+fixed_pg1,Fixed PG1,1149756,600,PG1
+fixed_pg1,Fixed PG1,1384886,600,PG1
+fixed_pg1,Fixed PG1,1668100,600,PG1
+fixed_pg1,Fixed PG1,2009233,600,PG1
+fixed_pg1,Fixed PG1,2420128,600,PG1
+fixed_pg1,Fixed PG1,2915053,600,PG1
+fixed_pg1,Fixed PG1,3511191,600,PG1
+fixed_pg1,Fixed PG1,4229242,600,PG1
+fixed_pg1,Fixed PG1,5094138,600,PG1
+fixed_pg1,Fixed PG1,6135907,600,PG1
+fixed_pg1,Fixed PG1,7390722,600,PG1
+fixed_pg1,Fixed PG1,8902150,600,PG1
+fixed_pg1,Fixed PG1,10722672,600,PG1
+fixed_pg1,Fixed PG1,12915496,600,PG1
+fixed_pg1,Fixed PG1,15556761,600,PG1
+fixed_pg1,Fixed PG1,18738174,600,PG1
+fixed_pg1,Fixed PG1,22570197,600,PG1
+fixed_pg1,Fixed PG1,27185882,600,PG1
+fixed_pg1,Fixed PG1,32745491,600,PG1
+fixed_pg1,Fixed PG1,39442060,600,PG1
+fixed_pg1,Fixed PG1,47508101,600,PG1
+fixed_pg1,Fixed PG1,57223676,600,PG1
+fixed_pg1,Fixed PG1,68926121,600,PG1
+fixed_pg1,Fixed PG1,83021756,600,PG1
+fixed_pg1,Fixed PG1,100000000,600,PG1
+fixed_pg2,Fixed PG2,1,6000,PG2
+fixed_pg2,Fixed PG2,2,6000,PG2
+fixed_pg2,Fixed PG2,3,6000,PG2
+fixed_pg2,Fixed PG2,4,6000,PG2
+fixed_pg2,Fixed PG2,5,6000,PG2
+fixed_pg2,Fixed PG2,6,6000,PG2
+fixed_pg2,Fixed PG2,7,6000,PG2
+fixed_pg2,Fixed PG2,9,6000,PG2
+fixed_pg2,Fixed PG2,11,6000,PG2
+fixed_pg2,Fixed PG2,13,6000,PG2
+fixed_pg2,Fixed PG2,16,6000,PG2
+fixed_pg2,Fixed PG2,19,6000,PG2
+fixed_pg2,Fixed PG2,23,6000,PG2
+fixed_pg2,Fixed PG2,28,6000,PG2
+fixed_pg2,Fixed PG2,34,6000,PG2
+fixed_pg2,Fixed PG2,41,6000,PG2
+fixed_pg2,Fixed PG2,49,6000,PG2
+fixed_pg2,Fixed PG2,59,6000,PG2
+fixed_pg2,Fixed PG2,72,6000,PG2
+fixed_pg2,Fixed PG2,86,6000,PG2
+fixed_pg2,Fixed PG2,104,6000,PG2
+fixed_pg2,Fixed PG2,126,6000,PG2
+fixed_pg2,Fixed PG2,151,6000,PG2
+fixed_pg2,Fixed PG2,183,6000,PG2
+fixed_pg2,Fixed PG2,220,6000,PG2
+fixed_pg2,Fixed PG2,265,6000,PG2
+fixed_pg2,Fixed PG2,319,6000,PG2
+fixed_pg2,Fixed PG2,385,6000,PG2
+fixed_pg2,Fixed PG2,464,6000,PG2
+fixed_pg2,Fixed PG2,559,6000,PG2
+fixed_pg2,Fixed PG2,673,6000,PG2
+fixed_pg2,Fixed PG2,811,6000,PG2
+fixed_pg2,Fixed PG2,977,6000,PG2
+fixed_pg2,Fixed PG2,1176,6000,PG2
+fixed_pg2,Fixed PG2,1417,6000,PG2
+fixed_pg2,Fixed PG2,1707,6000,PG2
+fixed_pg2,Fixed PG2,2056,6000,PG2
+fixed_pg2,Fixed PG2,2477,6000,PG2
+fixed_pg2,Fixed PG2,2983,6000,PG2
+fixed_pg2,Fixed PG2,3593,6000,PG2
+fixed_pg2,Fixed PG2,4328,6000,PG2
+fixed_pg2,Fixed PG2,5214,6000,PG2
+fixed_pg2,Fixed PG2,6280,6000,PG2
+fixed_pg2,Fixed PG2,7564,6000,PG2
+fixed_pg2,Fixed PG2,9111,6000,PG2
+fixed_pg2,Fixed PG2,10974,6000,PG2
+fixed_pg2,Fixed PG2,13219,6000,PG2
+fixed_pg2,Fixed PG2,15922,6000,PG2
+fixed_pg2,Fixed PG2,19179,6000,PG2
+fixed_pg2,Fixed PG2,23101,6000,PG2
+fixed_pg2,Fixed PG2,27825,6000,PG2
+fixed_pg2,Fixed PG2,33516,6000,PG2
+fixed_pg2,Fixed PG2,40370,6000,PG2
+fixed_pg2,Fixed PG2,48626,6000,PG2
+fixed_pg2,Fixed PG2,58570,6000,PG2
+fixed_pg2,Fixed PG2,70548,6000,PG2
+fixed_pg2,Fixed PG2,84975,6000,PG2
+fixed_pg2,Fixed PG2,102353,6000,PG2
+fixed_pg2,Fixed PG2,123284,6000,PG2
+fixed_pg2,Fixed PG2,148496,6000,PG2
+fixed_pg2,Fixed PG2,178864,6000,PG2
+fixed_pg2,Fixed PG2,215443,6000,PG2
+fixed_pg2,Fixed PG2,259502,6000,PG2
+fixed_pg2,Fixed PG2,312571,6000,PG2
+fixed_pg2,Fixed PG2,376493,6000,PG2
+fixed_pg2,Fixed PG2,453487,6000,PG2
+fixed_pg2,Fixed PG2,546227,6000,PG2
+fixed_pg2,Fixed PG2,657933,6000,PG2
+fixed_pg2,Fixed PG2,792482,6000,PG2
+fixed_pg2,Fixed PG2,954548,6000,PG2
+fixed_pg2,Fixed PG2,1149756,6000,PG2
+fixed_pg2,Fixed PG2,1384886,6000,PG2
+fixed_pg2,Fixed PG2,1668100,6000,PG2
+fixed_pg2,Fixed PG2,2009233,6000,PG2
+fixed_pg2,Fixed PG2,2420128,6000,PG2
+fixed_pg2,Fixed PG2,2915053,6000,PG2
+fixed_pg2,Fixed PG2,3511191,6000,PG2
+fixed_pg2,Fixed PG2,4229242,6000,PG2
+fixed_pg2,Fixed PG2,5094138,6000,PG2
+fixed_pg2,Fixed PG2,6135907,6000,PG2
+fixed_pg2,Fixed PG2,7390722,6000,PG2
+fixed_pg2,Fixed PG2,8902150,6000,PG2
+fixed_pg2,Fixed PG2,10722672,6000,PG2
+fixed_pg2,Fixed PG2,12915496,6000,PG2
+fixed_pg2,Fixed PG2,15556761,6000,PG2
+fixed_pg2,Fixed PG2,18738174,6000,PG2
+fixed_pg2,Fixed PG2,22570197,6000,PG2
+fixed_pg2,Fixed PG2,27185882,6000,PG2
+fixed_pg2,Fixed PG2,32745491,6000,PG2
+fixed_pg2,Fixed PG2,39442060,6000,PG2
+fixed_pg2,Fixed PG2,47508101,6000,PG2
+fixed_pg2,Fixed PG2,57223676,6000,PG2
+fixed_pg2,Fixed PG2,68926121,6000,PG2
+fixed_pg2,Fixed PG2,83021756,6000,PG2
+fixed_pg2,Fixed PG2,100000000,6000,PG2
+microcode_fixed,Microcode Fixed (1000 cyc),1,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),2,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),3,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),4,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),5,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),6,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),7,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),9,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),11,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),13,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),16,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),19,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),23,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),28,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),34,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),41,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),49,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),59,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),72,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),86,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),104,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),126,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),151,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),183,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),220,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),265,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),319,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),385,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),464,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),559,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),673,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),811,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),977,1000,WARM
+microcode_fixed,Microcode Fixed (1000 cyc),1176,1000,PG1
+microcode_fixed,Microcode Fixed (1000 cyc),1417,1000,PG1
+microcode_fixed,Microcode Fixed (1000 cyc),1707,1000,PG1
+microcode_fixed,Microcode Fixed (1000 cyc),2056,1000,PG1
+microcode_fixed,Microcode Fixed (1000 cyc),2477,1000,PG1
+microcode_fixed,Microcode Fixed (1000 cyc),2983,1000,PG1
+microcode_fixed,Microcode Fixed (1000 cyc),3593,1000,PG1
+microcode_fixed,Microcode Fixed (1000 cyc),4328,1000,PG1
+microcode_fixed,Microcode Fixed (1000 cyc),5214,1000,PG1
+microcode_fixed,Microcode Fixed (1000 cyc),6280,1000,PG1
+microcode_fixed,Microcode Fixed (1000 cyc),7564,1000,PG1
+microcode_fixed,Microcode Fixed (1000 cyc),9111,1000,PG1
+microcode_fixed,Microcode Fixed (1000 cyc),10974,1000,PG2
+microcode_fixed,Microcode Fixed (1000 cyc),13219,1000,PG2
+microcode_fixed,Microcode Fixed (1000 cyc),15922,1000,PG2
+microcode_fixed,Microcode Fixed (1000 cyc),19179,1000,PG2
+microcode_fixed,Microcode Fixed (1000 cyc),23101,1000,PG2
+microcode_fixed,Microcode Fixed (1000 cyc),27825,1000,PG2
+microcode_fixed,Microcode Fixed (1000 cyc),33516,1000,PG2
+microcode_fixed,Microcode Fixed (1000 cyc),40370,1000,PG2
+microcode_fixed,Microcode Fixed (1000 cyc),48626,1000,PG2
+microcode_fixed,Microcode Fixed (1000 cyc),58570,1000,PG2
+microcode_fixed,Microcode Fixed (1000 cyc),70548,1000,PG2
+microcode_fixed,Microcode Fixed (1000 cyc),84975,1000,PG2
+microcode_fixed,Microcode Fixed (1000 cyc),102353,1000,PG2
+microcode_fixed,Microcode Fixed (1000 cyc),123284,1000,PG2
+microcode_fixed,Microcode Fixed (1000 cyc),148496,1000,PG2
+microcode_fixed,Microcode Fixed (1000 cyc),178864,1000,PG2
+microcode_fixed,Microcode Fixed (1000 cyc),215443,1000,PG2
+microcode_fixed,Microcode Fixed (1000 cyc),259502,1000,PG2
+microcode_fixed,Microcode Fixed (1000 cyc),312571,1000,PG2
+microcode_fixed,Microcode Fixed (1000 cyc),376493,1000,PG2
+microcode_fixed,Microcode Fixed (1000 cyc),453487,1000,PG2
+microcode_fixed,Microcode Fixed (1000 cyc),546227,1000,PG2
+microcode_fixed,Microcode Fixed (1000 cyc),657933,1000,PG2
+microcode_fixed,Microcode Fixed (1000 cyc),792482,1000,PG2
+microcode_fixed,Microcode Fixed (1000 cyc),954548,1000,PG2
+microcode_fixed,Microcode Fixed (1000 cyc),1149756,1000,PG3
+microcode_fixed,Microcode Fixed (1000 cyc),1384886,1000,PG3
+microcode_fixed,Microcode Fixed (1000 cyc),1668100,1000,PG3
+microcode_fixed,Microcode Fixed (1000 cyc),2009233,1000,PG3
+microcode_fixed,Microcode Fixed (1000 cyc),2420128,1000,PG3
+microcode_fixed,Microcode Fixed (1000 cyc),2915053,1000,PG3
+microcode_fixed,Microcode Fixed (1000 cyc),3511191,1000,PG3
+microcode_fixed,Microcode Fixed (1000 cyc),4229242,1000,PG3
+microcode_fixed,Microcode Fixed (1000 cyc),5094138,1000,PG3
+microcode_fixed,Microcode Fixed (1000 cyc),6135907,1000,PG3
+microcode_fixed,Microcode Fixed (1000 cyc),7390722,1000,PG3
+microcode_fixed,Microcode Fixed (1000 cyc),8902150,1000,PG3
+microcode_fixed,Microcode Fixed (1000 cyc),10722672,1000,PG3
+microcode_fixed,Microcode Fixed (1000 cyc),12915496,1000,PG3
+microcode_fixed,Microcode Fixed (1000 cyc),15556761,1000,PG3
+microcode_fixed,Microcode Fixed (1000 cyc),18738174,1000,PG3
+microcode_fixed,Microcode Fixed (1000 cyc),22570197,1000,PG3
+microcode_fixed,Microcode Fixed (1000 cyc),27185882,1000,PG3
+microcode_fixed,Microcode Fixed (1000 cyc),32745491,1000,PG3
+microcode_fixed,Microcode Fixed (1000 cyc),39442060,1000,PG3
+microcode_fixed,Microcode Fixed (1000 cyc),47508101,1000,PG3
+microcode_fixed,Microcode Fixed (1000 cyc),57223676,1000,PG3
+microcode_fixed,Microcode Fixed (1000 cyc),68926121,1000,PG3
+microcode_fixed,Microcode Fixed (1000 cyc),83021756,1000,PG3
+microcode_fixed,Microcode Fixed (1000 cyc),100000000,1000,PG4
