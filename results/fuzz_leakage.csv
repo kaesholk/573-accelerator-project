@@ -1,0 +1,9 @@
+defense,random_seeds_finding_leak,random_median_exec_to_first_leak,random_mean_distinct_state_traces,guided_seeds_finding_leak,guided_median_exec_to_first_leak,guided_mean_distinct_state_traces
+baseline,15/15,1,2022.4,15/15,1,2187.7
+always_warm,0/15,,5.0,0/15,,5.0
+always_cold,0/15,,5.0,0/15,,5.0
+fixed_pg1,0/15,,5.0,0/15,,5.0
+fixed_pg2,0/15,,5.0,0/15,,5.0
+microcode_fixed,0/15,,2022.4,0/15,,2187.5
+reset_on_cs,15/15,1,2022.4,15/15,1,2187.7
+reset_on_cs+context_switch_before_probe,0/15,,1289.7,0/15,,1789.8

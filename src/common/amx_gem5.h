@@ -36,7 +36,9 @@ typedef enum {
     DEFENSE_STAGE_LOCK_PG1 = 3,     // Lock stage 1 (600 cycle delay, 8.1% power penalty)
     DEFENSE_STAGE_LOCK_PG2 = 4,     // Lock stage 2 (6000 cycle delay, 5.0% power penalty)
     DEFENSE_RESET_ON_SWITCH = 5,    // Reset to PG4 on context switch (OS-level mitigation)
-    DEFENSE_MICROCODE_FIXED = 6     // Fixed padded latency for every TMUL
+    DEFENSE_MICROCODE_FIXED = 6,    // Fixed padded latency for every TMUL
+    DEFENSE_COMPILER_PADDING = 7    // Software-only: workload pads non-selected paths with dummy AMX ops.
+                                    // The hardware latency model treats this as unmitigated (see amx_compute_latency).
 } amx_defense_mode_t;
 
 typedef struct {

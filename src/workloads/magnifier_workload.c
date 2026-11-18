@@ -2,10 +2,10 @@
  * magnifier_workload.c
  * Demonstrates GateBleed as a microarchitectural magnifier:
  * A subtle 200-cycle timing difference (e.g. cache hit vs cache miss)
- * aligns with the AMX power-gate boundary (~1000 cycles).
- * If a cache miss occurs, the execution spills over the boundary,
- * tipping the AMX accelerator into Cold State 1 (600 cycles) or Cold State 2 (6,000 cycles),
- * magnifying a 200-cycle delay into a multi-thousand cycle delay!
+ * aligns with an AMX power-gate boundary (here PG3 -> PG4 at 10^8 idle cycles).
+ * If a cache miss occurs, the idle time spills over the boundary,
+ * tipping the AMX accelerator from Cold State 3 (9,000 cycles) into Cold State 4 (20,000 cycles),
+ * magnifying a 200-cycle delay into an 11,000-cycle difference!
  */
 
 #include <stdio.h>
@@ -24,9 +24,11 @@ int main(int argc, char *argv[]) {
     // Initial warm AMX execution
     amx_execute_matmul();
 
-    // Baseline delay tuned just below the 1000-cycle power-gating threshold
-    // e.g. 900 cycles idle
-    uint64_t base_idle = 900ULL;
+    // Baseline delay tuned just below the PG3 -> PG4 boundary (10^8 idle cycles), where the
+    // model's largest single jump lives (9,000 -> 20,000 cyc = 11,000 cycle difference).
+    // The previous 900-cycle base only crossed the Warm -> PG1 boundary (50 -> 600 cyc).
+    // 150 cycles of margin is sized for a quiet machine; real TSC/pause jitter may exceed it.
+    uint64_t base_idle = 100000000ULL - 150ULL;
     uint64_t microarch_delay = cache_miss ? 200ULL : 10ULL;
     uint64_t total_idle = base_idle + microarch_delay;
 

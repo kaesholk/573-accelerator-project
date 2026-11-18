@@ -21,6 +21,9 @@ def simulate_early_exit_sample(is_member: bool, skipped_layers: int, defense: De
     Members exit early; non-members take full path.
     Returns the subsequent attacker AMX probe latency.
     """
+    # NOTE: reset() starts every sample from a clean accelerator. Defenses that act between the
+    # victim and the attacker (OS reset on context switch) must therefore be applied *below*,
+    # after the victim has run, not before this call.
     model.reset()
     # Early layers execute AMX
     model.trigger_matmul(0)
@@ -29,9 +32,12 @@ def simulate_early_exit_sample(is_member: bool, skipped_layers: int, defense: De
         # High confidence -> Exits early after layer 2.
         # AMX idle duration scales with skipped layers:
         # 4 layers: ~14k cycles (firmly in PG2, ~6000 cyc)
-        # 3 layers: ~10k cycles (PG2, ~6000 cyc)
-        # 2 layers: ~5.5k cycles (transitional PG1/PG2, AUC ~0.85)
-        # 1 layer: ~2.2k cycles (near PG1 boundary, high noise overlap, AUC ~0.41)
+        # 3 layers: ~10k cycles (sits ON the PG1/PG2 threshold of 10,000, so about half of
+        #           the members land in PG1 (600 cyc) and half in PG2 (6000 cyc))
+        # 2 layers: ~5.5k cycles (PG1, 600 cyc, heavy noise overlap; measured AUC ~0.59)
+        # 1 layer: ~2.2k cycles (PG1, 600 cyc, noise sigma 3200; measured AUC ~0.52)
+        # The noise sigmas below are hand-tuned, not measured. The low AUCs for 1-2 skipped
+        # layers are therefore a modelling choice, not a derived result.
         base_idle = {4: 14000, 3: 10000, 2: 5500, 1: 2200}[skipped_layers]
         idle_window = base_idle + int(np.random.normal(0, 300))
         model.advance_time(max(100, idle_window))
@@ -42,6 +48,10 @@ def simulate_early_exit_sample(is_member: bool, skipped_layers: int, defense: De
             layer_time = 3000 + int(np.random.normal(0, 100))
             model.advance_time(layer_time)
             model.trigger_matmul(model.current_cycle)
+
+    # The OS switches from the victim to the attacker before the probe runs. With the
+    # RESET_ON_CONTEXT_SWITCH defense this forces the accelerator to the coldest state.
+    model.context_switch(model.current_cycle)
 
     # Co-located attacker executes subsequent AMX probe
     probe_latency, _ = model.trigger_matmul(model.current_cycle)
@@ -127,21 +137,27 @@ def run_early_exit_experiments(output_csv, output_hist_plot, output_roc_plot, tr
     model_cs = AMXPowerGatingModel(defense=DefenseMode.RESET_ON_CONTEXT_SWITCH)
     for _ in range(trials):
         is_mem = (np.random.rand() > 0.5)
-        # Context switch occurs between victim and attacker
-        model_cs.context_switch(switch_cycle=100)
+        # The context switch between victim and attacker happens inside the sample function.
         lat = simulate_early_exit_sample(is_member=is_mem, skipped_layers=4, defense=DefenseMode.RESET_ON_CONTEXT_SWITCH, model=model_cs)
         y_true_def.append(1 if is_mem else 0)
         y_scores_def.append(lat)
     fpr_def, tpr_def, _ = roc_curve(y_true_def, y_scores_def)
     roc_auc_def = auc(fpr_def, tpr_def)
+
+    # Measured (not hard-coded) metrics, using the same median-midpoint threshold as above
+    med_m = np.median([s for s, t in zip(y_scores_def, y_true_def) if t == 1])
+    med_nm = np.median([s for s, t in zip(y_scores_def, y_true_def) if t == 0])
+    thresh_def = (med_m + med_nm) / 2.0
+    y_pred_def = [1 if s >= thresh_def else 0 for s in y_scores_def]
+    tn, fp, fn, tp = confusion_matrix(y_true_def, y_pred_def).ravel()
     metrics.append({
         "Skipped Layers": "4 (OS Reset on Context Switch)",
         "AUC": f"{roc_auc_def:.3f}",
-        "Accuracy": "50.00%",
-        "TPR": "50.00%",
-        "FPR": "50.00%",
-        "TNR": "50.00%",
-        "Precision": "0.50"
+        "Accuracy": f"{accuracy_score(y_true_def, y_pred_def)*100:.2f}%",
+        "TPR": f"{(tp/(tp+fn))*100:.2f}%",
+        "FPR": f"{(fp/(fp+tn))*100:.2f}%",
+        "TNR": f"{(tn/(tn+fp))*100:.2f}%",
+        "Precision": f"{precision_score(y_true_def, y_pred_def, zero_division=0):.2f}"
     })
 
     df = pd.DataFrame(metrics)

@@ -1,6 +1,7 @@
 CC = gcc
 CFLAGS = -O2 -Wall -march=native
-GEM5_PATH = /home/kaes/gem5
+# Override on the command line: make GEM5_PATH=/path/to/gem5 gem5
+GEM5_PATH ?= /home/kaes/gem5
 GEM5_INC = -I$(GEM5_PATH)/include
 GEM5_LIB = -L$(GEM5_PATH)/util/m5/build/x86/out -lm5
 

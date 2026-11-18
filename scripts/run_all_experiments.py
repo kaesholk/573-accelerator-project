@@ -47,6 +47,10 @@ def main():
          os.path.join(proj_root, "experiments", "04_magnifier_covert", "run_magnifier_eval.py")),
         ("Experiment 5: Evaluation of Mitigations & Performance-Power Tradeoffs (Fig. 12)",
          os.path.join(proj_root, "experiments", "05_defense_evaluation", "run_defenses_eval.py")),
+        ("Experiment 6a: Formal (z3) Noninterference Check & Magnifier Bound",
+         os.path.join(proj_root, "experiments", "06_formal_and_fuzz", "formal_check.py")),
+        ("Experiment 6b: Differential Fuzzing for Timing Leaks",
+         os.path.join(proj_root, "experiments", "06_formal_and_fuzz", "fuzz_leakage.py")),
     ]
 
     for name, script in steps:

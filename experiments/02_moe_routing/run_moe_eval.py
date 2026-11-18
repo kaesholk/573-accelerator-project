@@ -28,7 +28,9 @@ def simulate_moe_token_inference(expert_id: int, layer_gap: int, defense: Defens
     total_time = 0
 
     for l in range(num_layers):
-        # Non-AMX layer overhead (e.g. attention, layernorm, activations)
+        # Non-AMX layer overhead (e.g. attention, layernorm, activations).
+        # CAUTION: 1000 cycles is exactly the Warm->PG1 threshold, so every layer's AMX op
+        # dispatches in PG1 (600 cyc) and the Warm state (50 cyc) is never exercised.
         layer_overhead = 1000
         model.advance_time(layer_overhead)
         total_time += layer_overhead
@@ -39,10 +41,17 @@ def simulate_moe_token_inference(expert_id: int, layer_gap: int, defense: Defens
     # Add realistic system / scheduling / memory noise calibrated to paper measurements
     total_time += int(np.random.normal(0, 1350))
 
-    # If Compiler Padding defense is enabled, Expert 2 executes dummy AMX ops to balance layers
+    # If Compiler Padding defense is enabled, Expert 2 executes dummy AMX ops to balance layers.
+    # The padding must mimic a real layer exactly (same 1000-cycle gap). An earlier version used
+    # 1200-cycle gaps, which made expert 2 slower than expert 1 and flipped the classifier
+    # (AUC 0.21, i.e. 0.79 after flipping the sign) instead of hiding the routing decision.
+    # The gap must also be EXACTLY the real layer gap: because 1000 cycles is the Warm/PG1
+    # threshold, even +/-40 cycles of jitter sends about half the dummy ops to Warm (50 cyc)
+    # instead of PG1 (600 cyc) and re-opens the leak (AUC ~0.84). A compiler emits identical
+    # code for real and dummy layers, so no extra jitter is modelled here.
     if defense == DefenseMode.COMPILER_PADDING and expert_id == 2:
         for l in range(layer_gap):
-            dummy_overhead = 1200 + int(np.random.normal(0, 40))
+            dummy_overhead = layer_overhead
             model.advance_time(dummy_overhead)
             total_time += dummy_overhead
             lat, _ = model.trigger_matmul(model.current_cycle, is_padded_dummy=True)

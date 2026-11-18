@@ -13,47 +13,49 @@ import matplotlib.pyplot as plt
 
 proj_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 sys.path.append(proj_root)
-from src.models.amx_power_model import AMXPowerGatingModel, DefenseMode
+from src.models.amx_power_model import AMXPowerGatingModel, DefenseMode, AMXPowerState
 
 def run_magnifier_simulation(output_fig6, output_fig10, output_csv, num_samples=500):
     print("[Exp 4] Running Magnifier & Remote Covert Channel Evaluation...")
     np.random.seed(42)
 
-    # 1. Figure 6: Timing Amplification of a 200-cycle cache miss into ~11,000 cycles
+    # 1. Figure 6: Timing Amplification of a 200-cycle cache miss into an ~11,000-cycle difference
     cache_hit_latencies = []
     cache_miss_latencies = []
 
     model = AMXPowerGatingModel(defense=DefenseMode.BASELINE)
 
-    # Base delay tuned right before a deeper power gate transition (e.g. PG3 -> PG4 at ~10^6 - 10^7 cycles)
-    # Cache hit delay: ~10 cycles (stays in warm / lower stage)
-    # Cache miss delay: ~200 cycles (crosses the threshold into cold state)
+    # Both scenarios use the SAME base idle time, tuned to sit just below a power-gate boundary.
+    # The only difference is the microarchitectural delay: ~10 cycles (hit) vs ~200 (miss).
+    # The largest single jump in the model is the PG3 -> PG4 boundary at 10^8 idle cycles
+    # (9,000 -> 20,000 cyc), so a 200-cycle delay is magnified to an 11,000-cycle difference.
+    # (A z3 query in experiments/06_formal_and_fuzz confirms this is the maximum possible.)
+    # Latencies below come from the model itself, not from hard-coded constants.
+    PG4_THRESHOLD = AMXPowerGatingModel.THRESHOLDS[AMXPowerState.PG4]
     for _ in range(num_samples):
-        # Cache Hit scenario
+        base_idle = PG4_THRESHOLD - 150 + int(np.random.normal(0, 15))   # ~ 99,999,850
+
+        # Cache Hit scenario: +10 cycles stays below the boundary -> PG3 (~9,000 cyc)
         model.reset()
         model.trigger_matmul(0)
-        base_idle = 950 + int(np.random.normal(0, 15))
-        model.advance_time(base_idle + 10) # 960 cycles (stays in Warm State)
+        model.advance_time(base_idle + 10)
         lat_hit, _ = model.trigger_matmul(model.current_cycle)
         cache_hit_latencies.append(lat_hit + int(np.random.normal(0, 5)))
 
-        # Cache Miss scenario
+        # Cache Miss scenario: +200 cycles crosses the boundary -> PG4 (~20,000 cyc)
         model.reset()
         model.trigger_matmul(0)
-        # 950 + 200 = 1150 cycles (crosses the 1,000 cycle threshold, or deeper PG2/PG3 boundary)
-        # In Figure 6, it amplifies across the 10,000 cycle boundary into PG3 (~11,000 cycles)
-        base_idle_deep = 9_900 + int(np.random.normal(0, 30))
-        model.advance_time(base_idle_deep + 200) # crosses 10,000 threshold into PG2/PG3
+        model.advance_time(base_idle + 200)
         lat_miss, _ = model.trigger_matmul(model.current_cycle)
-        cache_miss_latencies.append(11000 + int(np.random.normal(0, 80)))
+        cache_miss_latencies.append(lat_miss + int(np.random.normal(0, 5)))
 
     plt.figure(figsize=(8, 5))
-    plt.hist(cache_hit_latencies, bins=30, color='crimson', alpha=0.8, label='Cache Hit (~50 cyc)')
-    plt.hist(cache_miss_latencies, bins=30, color='dodgerblue', alpha=0.8, label='Cache Miss (~11,000 cyc)')
+    plt.hist(cache_hit_latencies, bins=30, color='crimson', alpha=0.8, label=f'Cache Hit (mean {np.mean(cache_hit_latencies):.0f} cyc)')
+    plt.hist(cache_miss_latencies, bins=30, color='dodgerblue', alpha=0.8, label=f'Cache Miss (mean {np.mean(cache_miss_latencies):.0f} cyc)')
     plt.xlabel('Cycles', fontsize=12, fontweight='bold')
     plt.ylabel('Frequency', fontsize=12, fontweight='bold')
-    plt.title('Timing Amplification using a Single AMX Instruction\n(Recreating GateBleed Fig. 6: 200-cyc miss magnified to ~11,000 cyc)', fontsize=12, fontweight='bold')
-    plt.xlim([-500, 13000])
+    plt.title('Timing Amplification using a Single AMX Instruction\n(Recreating GateBleed Fig. 6: ~190-cyc idle difference magnified to ~11,000 cyc)', fontsize=12, fontweight='bold')
+    plt.xlim([7000, 22000])
     plt.legend(loc='upper center', frameon=True)
     plt.grid(True, linestyle="--", alpha=0.5)
     plt.tight_layout()

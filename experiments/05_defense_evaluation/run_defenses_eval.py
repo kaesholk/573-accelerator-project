@@ -21,6 +21,11 @@ def run_defenses_evaluation(output_csv, output_plot):
     # Context switch rate (switches per second): 0 to 1,000
     switch_rates = np.linspace(0, 1000, 50)
 
+    # IMPORTANT: every number below is TRANSCRIBED from the GATEBLEED paper (Section 7.1 / Fig. 12),
+    # not simulated. The "security" labels are also transcribed. For reference, in this repo's own
+    # latency model Fixed PG1/PG2 return a constant latency and are provably leak-free
+    # (see experiments/06_formal_and_fuzz/formal_check.py), so "Partial" reflects the paper's
+    # hardware observations, not something this model reproduces.
     # Data models for each defense (from Section 7.1 and Figure 12)
     # Subplots: Power Gate 0, Power Gate 1, Power Gate 2, Power Gate 3, Power Gate 4, Reset on Context Switch
     defenses_data = {
