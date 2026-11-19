@@ -134,6 +134,9 @@ python3 scripts/run_all_experiments.py
 
 ---
 
+### Experiment 7: LLM-inference pipeline (simulated)
+See `experiments/07_llm_pipeline/README.md`. Real GPT-2 matmul timelines run through the AMX model with a co-located prober; recovers response/prompt length, finds no token-length or topic leak; always-warm/fixed-PG1 close it. Model-based only.
+
 ## 5. Running in gem5 Full SE Simulation
 
 To simulate any workload using gem5's cycle-accurate `TimingSimpleCPU` or `O3CPU`:

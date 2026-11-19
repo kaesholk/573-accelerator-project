@@ -1,0 +1,5 @@
+distinct (topic,k) prompts: 32
+mm calls by topic: {'cooking': (np.float64(1601.0), np.float64(17.3)), 'law': (np.float64(1611.8), np.float64(14.9)), 'medicine': (np.float64(1606.9), np.float64(5.2)), 'sports': (np.float64(1605.7), np.float64(6.6))}
+call count  topic acc (held-out prompts) 0.171 (chance 0.25)
+duration    topic acc (held-out prompts) 0.229 (chance 0.25)
+count+dur   topic acc (held-out prompts) 0.167 (chance 0.25)

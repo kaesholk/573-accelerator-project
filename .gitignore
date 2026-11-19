@@ -16,3 +16,4 @@ __pycache__/
 
 # gem5 output
 m5out/
+experiments/07_llm_pipeline/traces/
