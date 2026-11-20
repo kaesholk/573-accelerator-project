@@ -36,7 +36,26 @@ not token lengths. The two attacks are better framed as alternative channels for
 - Default `transformers` 5.x serving uses a fused `grouped_mm`: 48 calls per prefill for every prompt, so **no** call-count routing leak.
 - With `experts_implementation="eager"`, prefill matmul count varies with the prompt (~1500-1620): routing-dependent.
 - Topic from call count: 65% with naive CV was **prompt memorization**; with held-out prompts 17-23% (chance 25%).
-- **Inconclusive:** only 8 sentences per topic; across-prompt spread (sd 5-17) exceeds topic mean gaps (~10). These traces were not run through the AMX model.
+- **Inconclusive at that size** (8 sentences per topic), so I scaled it up (below).
+
+### Scaled MoE test (`granite_scale.py`, `granite_scale_eval.py`, `granite_amx_sim.py`)
+243 Granite prefills (64 tokens): 4 topics x 8 seed sentences x ~8 GPT-2-sampled continuations. Cross-validation holds out whole seed sentences.
+| What the attacker sees | Topic accuracy (chance 0.25) |
+|---|---|
+| ORACLE: which experts each layer picked (not observable; upper bound) | **0.98** |
+| Distinct experts hit per layer | 0.57 |
+| mm call count / total prefill time | 0.23 / 0.32 |
+| Histogram of every matmul's duration (observable by a very fine attacker) | 0.46-0.51 |
+| Through the AMX probe model, x1, P=1500, low noise | 0.43 (logreg) / 0.47 (boosting); permutation null 0.26 +- 0.07 |
+| Same, P=15000 / x8 speedup | 0.39-0.42 |
+| Same, high noise (5% outliers) | 0.15-0.32, not distinguishable from the null |
+| always-warm defense | no signal (the 0.03 below-chance value is a grouped-CV artifact on constant features) |
+
+Reading: expert routing carries strong topic information (0.98), and a modest part of it (about 1.7x chance) survives the simulated AMX probe on eager-served MoE
+when noise is low. It disappears under noise and under always-warm. Grouped-CV null values have large variance (sd 0.07-0.12), so treat 0.43-0.47 as
+"above chance, moderate effect", not as a precise number.
+Caveats: only four lexically distinct topics, GPT-2-generated prompts, fixed 64-token prompts, eager (non-fused) expert dispatch, profiler-inflated gaps
+between ops (the probe features may partly reflect profiler/Python overhead rather than hardware timing), and the channel is still the simulated model.
 
 ## Reproducing
 ```bash

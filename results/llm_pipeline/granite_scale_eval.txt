@@ -1,0 +1,9 @@
+243 prefills, 32 seed groups
+majority/chance = 0.25
+ORACLE expert load (768 feats), logreg         topic acc = 0.984
+ORACLE distinct-experts per layer, logreg      topic acc = 0.572
+observable: mm call count                      topic acc = 0.226
+observable: total prefill time                 topic acc = 0.317
+observable: mm-duration histogram + count      topic acc = 0.506
+observable: duration histogram, logreg         topic acc = 0.461
+null (seed-level shuffled labels, oracle logreg): mean 0.275 sd 0.087
