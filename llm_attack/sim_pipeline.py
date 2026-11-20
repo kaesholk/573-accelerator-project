@@ -22,9 +22,9 @@ from sklearn.pipeline import make_pipeline
 warnings.filterwarnings("ignore")
 
 SP = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.abspath(os.path.join(SP, "..", ".."))
+REPO = os.path.abspath(os.path.join(SP, ".."))
 TRACES = os.environ.get("TRACE_DIR", os.path.join(SP, "traces"))
-OUT = os.environ.get("OUT_JSON", os.path.join(REPO, "results", "llm_pipeline", "sim_results.json"))
+OUT = os.environ.get("OUT_JSON", os.path.join(REPO, "results", "sim_results.json"))
 sys.path.insert(0, REPO)
 from src.models.amx_power_model import AMXPowerGatingModel as M, AMXPowerState as S, DefenseMode as D
 

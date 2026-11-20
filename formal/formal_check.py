@@ -24,7 +24,7 @@ import random
 import pandas as pd
 import z3
 
-proj_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
+proj_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.append(proj_root)
 from src.models.amx_power_model import AMXPowerGatingModel as Model, DefenseMode, AMXPowerState
 

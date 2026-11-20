@@ -25,7 +25,7 @@ model = GPT2LMHeadModel.from_pretrained("openai-community/gpt2").eval()
 def tlen(i): return len(tok.decode([i]))          # character length of a token's text (what the packet size reveals)
 
 # ------------------------------------------------------------------ corpus: the Weiss paper text, cleaned
-raw = open(os.environ.get("CORPUS", os.path.join(SP, "..", "..", "README.md")), encoding="utf8").read()
+raw = open(os.environ.get("CORPUS", os.path.join(SP, "..", "README.md")), encoding="utf8").read()
 lines = [l.strip() for l in raw.splitlines()]
 keep = [l for l in lines if len(l) > 45 and sum(c.isascii() and (c.isalpha() or c == " ") for c in l) / len(l) > 0.85]
 text = " ".join(keep)
@@ -146,4 +146,4 @@ for L in (1, 4, 8, 14):
         a = time.perf_counter()
         for _ in range(20000): tok.decode([cand[L]])
         print(f"      len {L:2d}: {(time.perf_counter()-a)/20000*1e6:6.2f} us   (vs ~{tm.mean()*1e6:,.0f} us per decode step)")
-json.dump({"flops_by_len": flops, "flops_by_ctx": fl_ctx, "r2_position": r2_pos}, open(os.path.join(SP, "..", "..", "results", "llm_pipeline", "token_len_results.json"), "w"))
+json.dump({"flops_by_len": flops, "flops_by_ctx": fl_ctx, "r2_position": r2_pos}, open(os.path.join(SP, "..", "results", "token_len_results.json"), "w"))
