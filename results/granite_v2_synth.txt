@@ -1,0 +1,17 @@
+W1201 14:10:54.315000 71832 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/218 [00:00<?, ?it/s]Loading weights: 100%|██████████| 218/218 [00:00<00:00, 5024.77it/s]
+calibrated costs (us) at n = 1 / 16 / 64 / 256:
+  mm_gu         66.6 /  1029.0 /  4112.8 / 18472.5
+  mm_dn         35.4 /   542.1 /  2150.5 /  9205.6
+  gap_pre       14.8 /    17.9 /    28.3 /    74.9
+  gap_mid        7.5 /    19.7 /    58.0 /   206.4
+  gap_post       5.0 /    16.9 /    52.8 /   200.0
+  mm_attn       66.8 /  1029.4 /  4163.2 / 16631.4
+  mm_router      3.7 /    34.4 /   132.7 /   523.2
+
+validation: synthetic prefill 1707.4 ms vs measured no-profiler wall 1932.0 ms; Spearman across prompts +0.026 (p=5.8e-01)
+  SYNTH eager     x1 P=1500 low                  acc 0.477 +- 0.011 | AUC med/nutr 0.54  law/fin 0.66 | null 0.124+-0.024 p=0.024
+  SYNTH eager     x1 P=1500 high noise+median5   acc 0.245 +- 0.007 | AUC med/nutr 0.58  law/fin 0.46
+  SYNTH eager     x8 P=1500 low                  acc 0.475 +- 0.011 | AUC med/nutr 0.57  law/fin 0.61
+  SYNTH pad_count x1 P=1500 low                  acc 0.479 +- 0.015 | AUC med/nutr 0.58  law/fin 0.73
+  SYNTH capacity  x1 P=1500 low                  acc 0.131 +- 0.000 | AUC med/nutr 0.48  law/fin 0.46

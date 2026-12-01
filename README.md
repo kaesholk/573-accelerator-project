@@ -67,6 +67,54 @@ when noise is low. It disappears under noise and under always-warm. Grouped-CV n
 Caveats: only four lexically distinct topics, GPT-2-generated prompts, fixed 64-token prompts, eager (non-fused) expert dispatch, profiler-inflated gaps
 between ops (the probe features may partly reflect profiler/Python overhead rather than hardware timing), and the channel is still the simulated model.
 
+### v2 MoE topic study: 8 topics, profiler-free check, defenses (`granite_v2_*.py`, `prompts_v2.py`)
+**Setup.** Granite 3.1 1B-A400M, eager expert dispatch, CPU, 1 thread. 8 topics (cooking, finance, law, medicine, nutrition, programming, sports,
+travel) x 12 hand-written seed sentences x 5 GPT-2-sampled continuations; 457 prefills at a fixed 64 tokens and 450 at a random 32-128 tokens.
+Two topic pairs are deliberately close (medicine/nutrition, law/finance). Chance = 0.125. Every split holds out whole **seed sentences**
+(StratifiedGroupKFold, 6 folds); accuracy is the mean +- sd over 5 split seeds; permutation nulls shuffle topics between seeds (40 perms, so p >= 0.024).
+
+| What the attacker sees (fixed 64-token prompts unless noted) | Topic acc (8 classes) |
+|---|---|
+| ORACLE which experts each layer picked (not observable) | 0.946 |
+| CEILING per-layer expert loads with identity removed (most a perfect timing observer could learn) | 0.844 |
+| CEILING number of distinct experts per layer | 0.453 |
+| Victim: histogram of every matmul's duration (perfect op resolution, order discarded) | 0.362 |
+| Victim: prefill wall time without profiler (alone, or + known length) | 0.12 (chance) |
+| **AMX probe model, x1, P=1500, low noise, windowed attacker** | **0.498 +- 0.012** (null 0.123 +- 0.026, p = 0.024) |
+| same, basic attacker (run/gap histograms only) | 0.275 |
+| same, P=15000 (10x coarser probing) / x8 faster CPU | 0.478 / 0.487 |
+| same, **variable 32-128-token prompts** | **0.461 +- 0.009** (null 0.122 +- 0.019, p = 0.024) |
+| same, high noise (sigma 300 cycles + 5% outlier probes), with 5-wide median filter | 0.169 (null 0.122, p = 0.049); variable length: 0.105 (p = 0.98) |
+| always-warm defense | 0.131 (chance) |
+
+**Profiler-free check** (`granite_v2_synth.py`). The timelines above come from `torch.profiler`, which inflates gaps. Here each prefill's AMX timeline is
+rebuilt from its recorded routing plus per-op costs measured with `perf_counter` (no profiler) on the real weights. Rebuilt prefills average 1.71 s vs 1.93 s
+measured wall time.
+| Rebuilt timeline, windowed attacker | Topic acc |
+|---|---|
+| eager dispatch, x1, P=1500, low noise | **0.477 +- 0.011** (null 0.124 +- 0.024, p = 0.024) |
+| eager, x8 faster CPU | 0.475 |
+| eager, high noise + median filter | 0.245 |
+| **defense: run all 32 experts every layer** (unhit ones on 1 token) | 0.479, does not help |
+| **defense: fixed expert capacity** (every expert runs ceil(1.25 n k / E) tokens) | 0.131 (chance), closes it |
+
+**Per-topic (AMX, x1, low noise).** programming 0.97, cooking 0.71, finance 0.55, nutrition 0.47, sports 0.45, law 0.39, travel 0.34, medicine 0.19
+(medicine is mostly confused with nutrition). Close pairs, binary AUC: law vs finance 0.61-0.77; medicine vs nutrition 0.44-0.58 (about chance).
+
+**Reading.**
+1. MoE routing carries strong topic information (0.95 with expert identity; 0.84 with identity removed), so the leak is in the model, not the attacker.
+2. A simulated co-located AMX attacker on a quiet core recovers topic at about **4x chance** on 8 topics, robust to probe rate, CPU speed and prompt length,
+   and it does **not** depend on profiler artifacts.
+3. The information is in **how many tokens each expert gets** (matmul sizes, ordered by layer), not in how many experts run: padding the expert count
+   does nothing, while fixed-capacity dispatch, always-warm, and fused `grouped_mm` kernels all remove it.
+4. It separates distant topics well and close ones poorly (medicine vs nutrition is about chance).
+5. Realistic interference (5% outlier probes) cuts it to 1.4-2x chance or less, so a noisy core largely defeats this attacker.
+
+**Caveats specific to v2.** On this Mac (no AMX) a bf16 expert matmul costs about 64 us per token, so matmul sizes dominate the timeline. On real AMX
+hardware the matmuls are much faster while Python dispatch gaps are not, which could dilute the size signal; the x8 setting scales gaps too, so it does not
+fully model this. Prompts are GPT-2 continuations of hand-written seeds. Single model (Granite), single machine. Total prefill time does NOT carry the
+signal (wall time vs distinct-expert count: Spearman +0.02), so an attacker needs the fine-grained per-layer pattern.
+
 ## Reproducing
 ```bash
 pip install torch transformers scikit-learn scipy numpy      # plus requirements.txt
@@ -78,8 +126,12 @@ FILT=5 OUT_JSON=../results/sim_results_median5.json  python sim_pipeline.py
 CORPUS=<any english text file> python token_length_leak_test.py
 # Granite (downloads ~2.7 GB):  huggingface-cli download ibm-granite/granite-3.1-1b-a400m-instruct --local-dir granite_model
 python granite_topic.py granite_model collect_traces.py 48 240 traces/granite_traces.pkl && python granite_eval.py
+# v2 (~2 h collection on a laptop CPU):
+python granite_v2_collect.py granite_model 5 traces/granite_v2.pkl
+python granite_v2_eval.py  traces/granite_v2.pkl ../results/granite_v2_eval
+python granite_v2_synth.py granite_model traces/granite_v2.pkl ../results/granite_v2_synth
 ```
-Raw traces (`traces/`) are git-ignored (13 MB each); regenerate them with the commands above. Results are in `results/`.
+Raw traces (`traces/`) are git-ignored; the v2 prompts are saved in `results/prompts_v2_C5.json`; regenerate them with the commands above. Results are in `results/`.
 `FILT=5` is the median-filter window used for the "median5" results.
 
 ## Power-gating model and formal checks (`src/models`, `formal/`)
@@ -101,5 +153,7 @@ These are proofs about the model, not about real hardware. Run: `pip install -r 
 
 ## Open next steps
 - Run a real-AMX measurement (e.g. an AWS m7i/c7i instance) to replace the model channel.
-- Scale up the Granite test (many diverse prompts) and push its prefill timelines through the AMX model.
+- Second MoE model (e.g. Qwen3-MoE or OLMoE) to check the leak is not Granite-specific.
+- Model real-AMX op costs (fast matmuls, unchanged dispatch gaps) in the rebuilt timelines.
+- Harder topic sets (e.g. subtopics within medicine) and a sequence model on the raw probe stream.
 - Fuller attacker (sequence model on raw probe stream) before concluding "no".

@@ -1,0 +1,35 @@
+
+===== condition: fixed  (457 prefills, 96 seeds, chance 0.125)
+  ORACLE expert identity                     acc 0.946 +- 0.007 | AUC med/nutr 0.97  law/fin 0.97
+  CEILING routing shape (sorted loads)       acc 0.844 +- 0.007 | AUC med/nutr 0.87  law/fin 0.90
+  CEILING distinct experts/layer             acc 0.453 +- 0.012 | AUC med/nutr 0.54  law/fin 0.66
+  VICTIM op-duration histogram               acc 0.362 +- 0.005 | AUC med/nutr 0.47  law/fin 0.47
+  VICTIM wall time, no profiler              acc 0.119 +- 0.006 | AUC med/nutr 0.46  law/fin 0.41
+  [mechanism] no-profiler wall time vs total distinct experts: Spearman +0.024 (p=6.1e-01)
+  AMX x1 P=1500 low                  basic    acc 0.275 +- 0.010 | AUC med/nutr 0.48  law/fin 0.45
+  AMX x1 P=1500 low                  windowed acc 0.498 +- 0.012 | AUC med/nutr 0.47  law/fin 0.74 | null 0.123+-0.026 p=0.024
+  AMX x1 P=15000 low                 basic    acc 0.272 +- 0.008 | AUC med/nutr 0.52  law/fin 0.53
+  AMX x1 P=15000 low                 windowed acc 0.478 +- 0.013 | AUC med/nutr 0.44  law/fin 0.77
+  AMX x8 P=1500 low                  basic    acc 0.278 +- 0.006 | AUC med/nutr 0.50  law/fin 0.52
+  AMX x8 P=1500 low                  windowed acc 0.487 +- 0.012 | AUC med/nutr 0.45  law/fin 0.76
+  AMX x1 P=1500 high noise           basic    acc 0.130 +- 0.008 | AUC med/nutr 0.51  law/fin 0.51
+  AMX x1 P=1500 high noise           windowed acc 0.165 +- 0.011 | AUC med/nutr 0.57  law/fin 0.54
+  AMX x1 P=1500 high noise+median5   basic    acc 0.144 +- 0.014 | AUC med/nutr 0.42  law/fin 0.42
+  AMX x1 P=1500 high noise+median5   windowed acc 0.169 +- 0.010 | AUC med/nutr 0.51  law/fin 0.45 | null 0.122+-0.017 p=0.049
+  AMX x1 P=1500 always_warm          basic    acc 0.131 +- 0.000 | AUC med/nutr 0.48  law/fin 0.46
+  AMX x1 P=1500 always_warm          windowed acc 0.131 +- 0.000 | AUC med/nutr 0.48  law/fin 0.46
+
+===== condition: var  (450 prefills, 96 seeds, chance 0.125)
+  ORACLE expert identity                     acc 0.942 +- 0.003 | AUC med/nutr 0.96  law/fin 0.97
+  CEILING routing shape (sorted loads)       acc 0.838 +- 0.013 | AUC med/nutr 0.85  law/fin 0.90
+  CEILING distinct experts/layer             acc 0.459 +- 0.010 | AUC med/nutr 0.56  law/fin 0.64
+  VICTIM op-duration histogram               acc 0.256 +- 0.007 | AUC med/nutr 0.49  law/fin 0.60
+  VICTIM wall time, no profiler              acc 0.116 +- 0.004 | AUC med/nutr 0.42  law/fin 0.35
+  VICTIM wall time + known length            acc 0.114 +- 0.007 | AUC med/nutr 0.42  law/fin 0.37
+  [mechanism] length-controlled wall time vs distinct experts: Spearman +0.016 (p=7.4e-01)
+  AMX x1 P=1500 low                  basic    acc 0.234 +- 0.011 | AUC med/nutr 0.45  law/fin 0.57
+  AMX x1 P=1500 low                  windowed acc 0.461 +- 0.009 | AUC med/nutr 0.46  law/fin 0.61 | null 0.122+-0.019 p=0.024
+  AMX x1 P=1500 high noise           basic    acc 0.128 +- 0.006 | AUC med/nutr 0.45  law/fin 0.55
+  AMX x1 P=1500 high noise           windowed acc 0.134 +- 0.008 | AUC med/nutr 0.52  law/fin 0.45
+  AMX x1 P=1500 high noise+median5   basic    acc 0.094 +- 0.006 | AUC med/nutr 0.38  law/fin 0.48
+  AMX x1 P=1500 high noise+median5   windowed acc 0.105 +- 0.006 | AUC med/nutr 0.50  law/fin 0.31 | null 0.124+-0.016 p=0.976
