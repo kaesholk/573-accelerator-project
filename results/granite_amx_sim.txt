@@ -1,6 +1,0 @@
-speedup      P noise     defense | logreg  gboost | null(logreg) mean±sd (30 seed-level perms)
-     x1   1500   low    baseline |  0.432   0.473 | 0.261 ± 0.074
-     x1  15000   low    baseline |  0.387   0.424 | 0.253 ± 0.083
-     x1   1500  high    baseline |  0.148   0.317 | 0.304 ± 0.101
-     x8   1500   low    baseline |  0.383   0.424 | 0.281 ± 0.096
-     x1   1500   low always_warm |  0.033   0.033 | 0.255 ± 0.104

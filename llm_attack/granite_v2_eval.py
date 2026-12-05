@@ -80,13 +80,12 @@ def amx_feats(act, period, P, K=24):
     return basic, np.array(win + [seg.size * period], float)
 
 def amx_matrix(rows, s, P, sigma, p_out, defense, filt=0, seed=1):
-    os.environ["FILT"] = str(filt); rng = np.random.default_rng(seed)
+    rng = np.random.default_rng(seed)
     T = max((r["ops"][-1][1] - r["ops"][0][0]) for r in rows) * GHZ_CYC_PER_US / s + 2e6
     B, W = [], []
     for r in rows:
-        act, period, _, _ = probe_stream(r["ops"], r["ops"][0][0], s, P, sigma, p_out, defense, rng, T, lead=1e6)
+        act, period, _, _ = probe_stream(r["ops"], r["ops"][0][0], s, P, sigma, p_out, defense, rng, T, lead=1e6, filt=filt)
         b, w = amx_feats(act, period, P); B.append(b); W.append(w)
-    os.environ["FILT"] = "0"
     return np.array(B), np.array(W)
 
 if __name__ == "__main__":

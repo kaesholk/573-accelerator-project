@@ -1,7 +1,6 @@
 numpy
 scipy
 pandas
-matplotlib
 scikit-learn
 z3-solver
 torch

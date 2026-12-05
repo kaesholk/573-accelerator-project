@@ -38,7 +38,8 @@ def lat_of_idle(idle, defense):
     return LAT[np.searchsorted(TH, idle, side="right")]
 
 # ------------------------------------------------------------------ probe simulation
-def probe_stream(ops_us, t0_us, s, P, sigma, p_out, defense, rng, T_total, lead=3e6):
+def probe_stream(ops_us, t0_us, s, P, sigma, p_out, defense, rng, T_total, lead=3e6, filt=0):
+    """filt > 1: the attacker median-filters its active/idle decisions with this window to remove isolated outlier probes."""
     a = (np.array([o[0] for o in ops_us]) - t0_us) * GHZ_CYC_PER_US / s + lead
     e = (np.array([o[1] for o in ops_us]) - t0_us) * GHZ_CYC_PER_US / s + lead
     lat0 = lat_of_idle(np.array([float(P)]), defense)[0]    # steady-state probe latency with no victim
@@ -54,10 +55,9 @@ def probe_stream(ops_us, t0_us, s, P, sigma, p_out, defense, rng, T_total, lead=
         lat = lat + o * rng.uniform(1000, 8000, t.shape)    # OS / co-tenant interference
     theta = lat0 / 2.0 if defense == D.BASELINE else 300.0  # attacker calibrates on its own idle baseline
     act = lat < theta
-    flt = int(os.environ.get('FILT', 0))
-    if flt > 1:
+    if filt > 1:
         from scipy.ndimage import median_filter
-        act = median_filter(act.astype(np.uint8), size=flt).astype(bool)   # attacker de-noises isolated outlier probes
+        act = median_filter(act.astype(np.uint8), size=filt).astype(bool)   # attacker de-noises isolated outlier probes
     return act, period, lead, s
 
 # ------------------------------------------------------------------ attacker features
@@ -110,7 +110,7 @@ def cv_reg(X, y, seed=0):
     p = cross_val_predict(m, X, y, cv=KFold(5, shuffle=True, random_state=seed))
     return r2_score(y, p), mean_absolute_error(y, p)
 
-def evaluate(runs, s, P, sigma, p_out, defense, seed=0):
+def evaluate(runs, s, P, sigma, p_out, defense, seed=0, filt=0):
     rng = np.random.default_rng(seed)
     lead, trail = 3e6, 3e6
     T_total = max((r['ops'][-1][1] - r['ops'][0][0]) * GHZ_CYC_PER_US / s for r in runs) + lead + trail
@@ -118,7 +118,7 @@ def evaluate(runs, s, P, sigma, p_out, defense, seed=0):
     W_cyc = 1.5 * np.median([(p[2] - p[1]) * GHZ_CYC_PER_US / s for r in runs for p in r['phases'] if p[0].startswith('PHASE_step_')])
     for ri, r in enumerate(runs):
         t0 = r["ops"][0][0]
-        act, period, lead, _ = probe_stream(r["ops"], t0, s, P, sigma, p_out, defense, rng, T_total, lead)
+        act, period, lead, _ = probe_stream(r["ops"], t0, s, P, sigma, p_out, defense, rng, T_total, lead, filt=filt)
         X.append(run_features(act, period, s)); n_p.append(r["n_p"]); n_g.append(r["n_g"]); topic.append(r["topic"])
         steps = [ph for ph in r["phases"] if ph[0].startswith("PHASE_step_")]
         for g, ph in enumerate(steps):
@@ -165,7 +165,7 @@ if __name__ == "__main__":
     hdr = f"{'speedup':>7}{'P':>7}{'noise':>11}{'defense':>12} | {'n_p R2':>7}{'MAE':>6} | {'n_g R2':>7}{'MAE':>6} | {'topic acc':>9} | {'tokLen AUC':>10}{'pos-only':>9} | {'ctrl KV AUC':>11}"
     print(hdr); print("-" * len(hdr))
     for s, P, sg, po, d in configs:
-        r = evaluate(runs, s, P, sg, po, d)
+        r = evaluate(runs, s, P, sg, po, d, filt=int(os.environ.get("FILT", 0)))   # FILT: CLI switch for the median filter
         rows.append((s, P, sg, po, d.value, r))
         nz = "low" if po == 0 else "high"
         print(f"{'x'+str(s):>7}{P:>7}{nz:>11}{d.value:>12} | {r['n_p_R2']:7.3f}{r['n_p_MAE']:6.1f} | {r['n_g_R2']:7.3f}{r['n_g_MAE']:6.1f} | {r['topic_acc']:9.3f} | {r.get('tok_len_AUC_timing',float('nan')):10.3f}{r.get('tok_len_AUC_position_only',float('nan')):9.3f} | {r.get('ctrl_kvlen_AUC',float('nan')):11.3f}", flush=True)
